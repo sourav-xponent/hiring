@@ -1,0 +1,31 @@
+﻿@model Job
+@{ var edit = ViewData["IsEdit"] as bool? == true; ViewData["Title"] = edit ? "Edit job" : "Create New Job"; }
+<div class="next-admin-form-page">
+    <div class="next-admin-form-heading">
+        <h2>@(edit ? "Edit Job" : "Create New Job")</h2>
+        <a class="next-admin-backlink" asp-action="Jobs">&larr; Back to Jobs</a>
+    </div>
+    <section class="next-admin-form-card">
+        <form asp-action="@(edit ? "EditJob" : "CreateJob")" asp-route-id="@(edit ? Model.Id : null)" method="post" class="form-stack admin-form">
+            <input asp-for="Id" type="hidden" />
+            <div asp-validation-summary="All" class="validation"></div>
+            <div class="form-grid">
+                <label class="form-field">Job title *<input asp-for="Title" required placeholder="e.g. Senior Product Designer" /></label>
+                <label class="form-field">Department<input asp-for="Department" placeholder="e.g. Design" /></label>
+                <label class="form-field">Employment type<select asp-for="Type"><option>Full-time</option><option>Part-time</option><option>Remote</option><option>Contract</option><option>Internship</option></select></label>
+                <label class="form-field">Location *<input asp-for="Location" required placeholder="e.g. New York, NY" /></label>
+                <label class="form-field">Salary range<input asp-for="SalaryRange" placeholder="$80k - $110k" /></label>
+                <label class="form-field">External apply link <small>Optional</small><input asp-for="ApplyUrl" type="url" placeholder="https://" /></label>
+                <label class="form-field form-wide">Required skills <small>Separate items with commas or new lines</small><textarea asp-for="RequiredSkills" placeholder="Product design, Figma, User research"></textarea></label>
+                <label class="form-field form-wide">Job summary *<textarea asp-for="JobSummary" required rows="7" placeholder="Describe the role and its impact"></textarea></label>
+                <label class="form-field form-wide">About the company<textarea asp-for="AboutCompany" rows="5" placeholder="Tell candidates about your company"></textarea></label>
+                <label class="form-field form-wide">Responsibilities <small>Separate items with new lines</small><textarea asp-for="Responsibilities" rows="5"></textarea></label>
+                <label class="form-field form-wide">Qualifications <small>Separate items with new lines</small><textarea asp-for="Qualifications" rows="5"></textarea></label>
+            </div>
+            <div class="form-footer">
+                <label class="check-field"><input asp-for="IsActive" /> Show as open position</label>
+                <button class="next-admin-button" type="submit">Save Job</button>
+            </div>
+        </form>
+    </section>
+</div>

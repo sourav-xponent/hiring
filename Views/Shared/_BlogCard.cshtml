@@ -1,0 +1,2 @@
+@model BlogPost
+<a class="blog-card" asp-controller="Blogs" asp-action="Details" asp-route-slug="@Model.Slug">@if (!string.IsNullOrWhiteSpace(Model.CoverImage)) { <div class="blog-image-wrap"><img src="@Model.CoverImage" alt="@Model.Title" loading="lazy" /></div> }<div class="blog-card-body"><small>@Model.PublishedAt?.ToString("MMM d, yyyy")</small><h3>@Model.Title</h3><p class="blog-author">By @Model.Author</p><p>@Model.Excerpt</p></div></a>

@@ -1,0 +1,8 @@
+@model BlogPost
+<article class="article container">
+    <a class="back-link" asp-action="Index"><svg class="icon"><use href="#icon-arrow-right"></use></svg> All articles</a>
+    <header class="article-header"><small>@Model.PublishedAt?.ToString("MMMM d, yyyy") <span>·</span> By @Model.Author</small><h1>@Model.Title</h1><p>@Model.Excerpt</p></header>
+    @if (!string.IsNullOrWhiteSpace(Model.CoverImage)) { <img class="article-cover" src="@Model.CoverImage" alt="@Model.Title" /> }
+    <div class="article-content">@Html.Raw(Model.Content)</div>
+</article>
+@section Head { <meta property="article:published_time" content="@Model.PublishedAt?.ToString("O")" /><meta property="article:author" content="@Model.Author" /> }

@@ -1,0 +1,32 @@
+﻿@model IReadOnlyList<JobApplication>
+@{ ViewData["Title"] = "Applications"; }
+<div class="next-admin-page">
+    <div class="next-admin-page-heading"><h2>Applications</h2></div>
+    <section class="next-admin-card">
+        <header class="next-admin-card-header"><h3>Applications Received</h3></header>
+        <div class="next-admin-card-content">
+            <div class="next-admin-table-wrap">
+                <table class="next-admin-table">
+                    <thead><tr><th>Applicant</th><th>Role</th><th>Contact</th><th>Applied</th><th>Resume</th><th></th></tr></thead>
+                    <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="font-medium">@item.FirstName @item.LastName</td>
+                            <td>@item.Job.Title</td>
+                            <td><a href="mailto:@item.Email">@item.Email</a></td>
+                            <td>@item.AppliedAt.ToLocalTime().ToString("d")</td>
+                            <td><a class="next-admin-action" asp-action="Resume" asp-route-id="@item.Id">Download PDF</a></td>
+                            <td><form asp-action="DeleteApplication" asp-route-id="@item.Id" method="post"><button class="next-admin-action danger" title="Delete" type="submit" onclick="return confirm('Delete this application?')">Delete</button></form></td>
+                        </tr>
+                    }
+                    @if (Model.Count == 0)
+                    {
+                        <tr><td colspan="6" class="next-admin-empty">No applications yet.</td></tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</div>

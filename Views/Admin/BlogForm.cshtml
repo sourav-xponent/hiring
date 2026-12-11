@@ -1,0 +1,26 @@
+﻿@model BlogPost
+@{ var edit = ViewData["IsEdit"] as bool? == true; ViewData["Title"] = edit ? "Edit Blog Post" : "Create New Blog Post"; }
+<div class="next-admin-form-page">
+    <div class="next-admin-form-heading">
+        <h2>@(edit ? "Edit Blog Post" : "Create New Blog Post")</h2>
+        <a class="next-admin-backlink" asp-action="Blogs">&larr; Back to Blogs</a>
+    </div>
+    <section class="next-admin-form-card">
+        <form asp-action="@(edit ? "EditBlog" : "CreateBlog")" asp-route-id="@(edit ? Model.Id : null)" method="post" class="form-stack admin-form">
+            <input asp-for="Id" type="hidden" />
+            <div asp-validation-summary="All" class="validation"></div>
+            <div class="form-grid">
+                <label class="form-field form-wide">Title *<input asp-for="Title" required placeholder="Give your article a clear title" /><small>The slug will be automatically generated from the title.</small></label>
+                <label class="form-field">URL slug<input asp-for="Slug" placeholder="generated-from-title" /></label>
+                <label class="form-field">Author *<input asp-for="Author" required /></label>
+                <label class="form-field form-wide">Excerpt *<textarea asp-for="Excerpt" maxlength="500" required rows="3" placeholder="A short summary shown on the blog listing"></textarea></label>
+                <label class="form-field form-wide">Cover image URL<input asp-for="CoverImage" type="url" placeholder="https://" /></label>
+                <label class="form-field form-wide">Content *<textarea asp-for="Content" rows="18" required placeholder="Write your article content here. HTML formatting is supported."></textarea></label>
+            </div>
+            <div class="form-footer">
+                <label class="check-field"><input type="checkbox" name="isPublished" value="true" @(Model.PublishedAt != null ? "checked" : "") /> Publish immediately</label>
+                <button class="next-admin-button" type="submit">Save Blog Post</button>
+            </div>
+        </form>
+    </section>
+</div>

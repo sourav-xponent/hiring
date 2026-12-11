@@ -1,0 +1,15 @@
+﻿@{ ViewData["Title"] = "Login"; ViewData["NoIndex"] = true; }
+<div class="next-login-shell">
+    <header class="next-login-heading">
+        <h1>Welcome Back</h1>
+        <p>Sign in to your account</p>
+    </header>
+    <section class="next-login-card">
+        <form asp-action="Login" method="post" class="form-stack">
+            <div asp-validation-summary="ModelOnly" class="validation"></div>
+            <label class="form-field">Email address<input name="email" type="email" required autocomplete="email" /></label>
+            <label class="form-field">Password<input name="password" type="password" required autocomplete="current-password" /></label>
+            <button class="button button-primary button-full" type="submit">Sign in</button>
+        </form>
+    </section>
+</div>

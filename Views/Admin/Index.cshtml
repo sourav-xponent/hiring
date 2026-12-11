@@ -1,0 +1,44 @@
+﻿@using JobFlow.Web.Models
+@{
+    ViewData["Title"] = "Admin dashboard";
+    var jobs = ViewBag.RecentJobs as IEnumerable<Job> ?? [];
+}
+<div class="next-admin-dashboard">
+    <div class="next-admin-stats">
+        <article class="next-admin-card next-admin-stat">
+            <div><p class="next-admin-stat-label">Total Jobs</p><div class="next-admin-stat-value">@ViewBag.JobCount</div></div>
+        </article>
+        <article class="next-admin-card next-admin-stat">
+            <div><p class="next-admin-stat-label">Total Blogs</p><div class="next-admin-stat-value">@ViewBag.BlogCount</div></div>
+        </article>
+        <article class="next-admin-card next-admin-stat">
+            <div><p class="next-admin-stat-label">Applications Received</p><div class="next-admin-stat-value indigo">@ViewBag.ApplicationCount</div></div>
+        </article>
+    </div>
+
+    <section class="next-admin-card">
+        <header class="next-admin-card-header"><h2>Recent Jobs</h2></header>
+        <div class="next-admin-card-content">
+            <div class="next-admin-table-wrap">
+                <table class="next-admin-table">
+                    <thead><tr><th>Title</th><th>Department</th><th>Location</th><th>Status</th></tr></thead>
+                    <tbody>
+                    @foreach (var job in jobs)
+                    {
+                        <tr>
+                            <td class="font-medium">@job.Title</td>
+                            <td>@job.Department</td>
+                            <td>@job.Location</td>
+                            <td><span class="next-admin-status @(job.IsActive ? "" : "inactive")">@(job.IsActive ? "Active" : "Inactive")</span></td>
+                        </tr>
+                    }
+                    @if (!jobs.Any())
+                    {
+                        <tr><td colspan="4" class="next-admin-table-empty">No jobs created yet.</td></tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</div>

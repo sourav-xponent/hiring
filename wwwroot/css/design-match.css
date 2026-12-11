@@ -1,0 +1,263 @@
+/* Shared Lucide-style SVG treatment. Without explicit dimensions, inline SVGs
+   use a 300 by 150 viewport and push the surrounding layout out of alignment. */
+.icon-library {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+svg.icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -0.125em;
+}
+
+.site-header {
+  background: transparent;
+  border-color: transparent;
+  transition: background-color 300ms ease, border-color 300ms ease,
+    box-shadow 300ms ease, backdrop-filter 300ms ease;
+}
+
+.site-header.is-scrolled {
+  background: rgb(255 255 255 / 82%);
+  border-color: rgb(226 232 240 / 75%);
+  box-shadow: 0 1px 3px rgb(15 23 42 / 8%);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.site-header nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 200ms ease, background-color 200ms ease;
+}
+
+.header-browse {
+  transition: transform 200ms ease, box-shadow 200ms ease,
+    background-position 300ms ease;
+}
+
+.header-browse:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgb(99 102 241 / 30%);
+}
+
+.mobile-nav summary {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  transition: background-color 200ms ease;
+}
+
+.mobile-nav summary:hover,
+.mobile-nav[open] summary {
+  background: #f1f2f8;
+}
+
+.mobile-nav summary .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.mobile-nav .menu-close,
+.mobile-nav[open] .menu-open {
+  display: none;
+}
+
+.mobile-nav[open] .menu-close {
+  display: inline-block;
+}
+
+.mobile-nav > div {
+  animation: jf-fade-up 220ms ease-out both;
+}
+
+.mobile-nav .mobile-browse {
+  margin-top: 8px;
+  color: #fff;
+  text-align: center;
+  font-weight: 700;
+  background: linear-gradient(110deg, #4f46e5, #7c3aed);
+}
+
+.banner-float-top {
+  animation: jf-float 5s ease-in-out infinite;
+}
+
+.banner-float-bottom {
+  animation: jf-float 5s ease-in-out 2s infinite;
+}
+
+.hiring-badge > span {
+  position: relative;
+  box-shadow: none;
+}
+
+.hiring-badge > span::before {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #34d399;
+  content: "";
+  animation: jf-ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.hiring-badge > span::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #10b981;
+  content: "";
+}
+
+.banner-search button,
+.trending-row a,
+.journey-grid article,
+.testimonial-grid article,
+.view-all-button {
+  transition: transform 200ms ease, box-shadow 200ms ease,
+    background-color 200ms ease, border-color 200ms ease;
+}
+
+.banner-search button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 25px rgb(79 70 229 / 35%);
+}
+
+.banner-content {
+  width: min(1280px, calc(100% - 64px));
+}
+
+.banner-content > h1 {
+  max-width: 768px;
+}
+
+.banner-search,
+.trending-row,
+.banner-perks {
+  max-width: 672px;
+}
+
+.hiring-badge {
+  font-size: 12px;
+}
+
+.trust-inner,
+.jobs-home .container,
+.testimonials-section .container,
+.section-soft .container {
+  width: min(1280px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.trust-section {
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+.trust-stats {
+  margin-bottom: 80px;
+  padding: 26px 32px;
+  gap: 32px;
+}
+
+.journey-grid {
+  gap: 32px;
+}
+
+.journey-grid article {
+  padding: 32px;
+  border-radius: 24px;
+  transition: transform 300ms ease, box-shadow 300ms ease, border-color 300ms ease;
+}
+
+.journey-icon {
+  width: 56px;
+  height: 56px;
+}
+
+.jobs-home {
+  padding-top: 96px;
+  padding-bottom: 96px;
+}
+
+.testimonial-grid {
+  gap: 32px;
+}
+
+.testimonial-grid article {
+  padding: 32px;
+  border-radius: 24px;
+}
+
+@keyframes jf-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes jf-ping {
+  75%, 100% { transform: scale(2.25); opacity: 0; }
+}
+
+@keyframes jf-fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (min-width: 640px) {
+  .banner-hero { min-height: 660px; }
+  .banner-scrim {
+    width: 75%;
+    background: linear-gradient(90deg, rgb(2 6 23 / 92%), rgb(2 6 23 / 74%) 72%, rgb(2 6 23 / 12%));
+  }
+}
+
+@media (min-width: 1024px) {
+  .banner-hero { min-height: 720px; }
+  .banner-scrim {
+    width: 62%;
+    background: linear-gradient(90deg, rgb(2 6 23 / 92%), rgb(2 6 23 / 78%) 72%, rgb(2 6 23 / 15%));
+  }
+}
+
+@media (max-width: 639px) {
+  .banner-hero { min-height: 600px; }
+  .banner-content { width: calc(100% - 32px); }
+  .trust-inner,
+  .jobs-home .container,
+  .testimonials-section .container,
+  .section-soft .container { width: calc(100% - 32px); }
+  .journey-grid { gap: 12px; }
+  .journey-grid article { padding: 21px; }
+  .testimonial-grid { gap: 12px; }
+  .testimonial-grid article { padding: 21px; }
+  .trust-stats { gap: 17px 10px; padding: 17px 13px; margin-bottom: 53px; }
+  .jobs-home { padding-top: 57px; padding-bottom: 57px; }
+  .banner-scrim {
+    width: 100%;
+    background: linear-gradient(90deg, rgb(2 6 23 / 90%), rgb(2 6 23 / 70%)),
+      linear-gradient(0deg, rgb(2 6 23 / 22%), transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

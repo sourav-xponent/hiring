@@ -1,0 +1,2 @@
+@model IReadOnlyList<BlogPost>
+<main class="listing-page blogs-listing"><div class="container"><header class="listing-header"><h1>Our <span>Blog</span></h1><p>Discover the latest insights, news, and tips from our team. Stay updated on our journey.</p></header><div class="card-grid">@foreach (var post in Model) { <partial name="_BlogCard" model="post" /> }</div>@if (Model.Count == 0) { <div class="empty-state"><p>No articles published yet. Check back soon!</p></div> }</div></main>
