@@ -1,0 +1,21 @@
+@model RichTextEditorViewModel
+<div class="rich-editor" data-rich-editor>
+    <input type="hidden" name="@Model.Name" value="@Model.Value" data-rich-input />
+    <div class="rich-editor-frame">
+        <div class="rich-editor-toolbar" role="toolbar" aria-label="Text formatting">
+            <button type="button" data-editor-command="bold" title="Bold" aria-label="Bold"><svg class="icon"><use href="#icon-bold"></use></svg></button>
+            <button type="button" data-editor-command="italic" title="Italic" aria-label="Italic"><svg class="icon"><use href="#icon-italic"></use></svg></button>
+            <button type="button" data-editor-command="strikeThrough" title="Strikethrough" aria-label="Strikethrough"><svg class="icon"><use href="#icon-strikethrough"></use></svg></button>
+            <button type="button" data-editor-command="code" title="Code" aria-label="Code"><svg class="icon"><use href="#icon-code"></use></svg></button>
+            <span class="rich-editor-separator" aria-hidden="true"></span>
+            <button type="button" data-editor-command="heading" data-editor-value="h2" title="Heading" aria-label="Heading level 2">H2</button>
+            <button type="button" data-editor-command="bullet" title="Bullet list" aria-label="Bullet list"><svg class="icon"><use href="#icon-list"></use></svg></button>
+            <button type="button" data-editor-command="ordered" title="Numbered list" aria-label="Numbered list"><svg class="icon"><use href="#icon-list-ordered"></use></svg></button>
+            <button type="button" data-editor-command="quote" title="Quote" aria-label="Quote"><svg class="icon"><use href="#icon-quote"></use></svg></button>
+            <span class="rich-editor-separator" aria-hidden="true"></span>
+            <button type="button" data-editor-command="undo" title="Undo" aria-label="Undo"><svg class="icon"><use href="#icon-undo"></use></svg></button>
+            <button type="button" data-editor-command="redo" title="Redo" aria-label="Redo"><svg class="icon"><use href="#icon-redo"></use></svg></button>
+        </div>
+        <div class="rich-editor-content" contenteditable="true" role="textbox" aria-multiline="true" data-rich-content data-placeholder="@Model.Placeholder">@Html.Raw(RichTextContent.Sanitize(Model.Value))</div>
+    </div>
+</div>

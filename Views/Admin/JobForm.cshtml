@@ -17,8 +17,8 @@
                 <label class="form-field">Salary range<input asp-for="SalaryRange" placeholder="$80k - $110k" /></label>
                 <label class="form-field">External apply link <small>Optional</small><input asp-for="ApplyUrl" type="url" placeholder="https://" /></label>
                 <label class="form-field form-wide">Required skills <small>Separate items with commas or new lines</small><textarea asp-for="RequiredSkills" placeholder="Product design, Figma, User research"></textarea></label>
-                <label class="form-field form-wide">Job summary *<textarea asp-for="JobSummary" required rows="7" placeholder="Describe the role and its impact"></textarea></label>
-                <label class="form-field form-wide">About the company<textarea asp-for="AboutCompany" rows="5" placeholder="Tell candidates about your company"></textarea></label>
+                <div class="form-field form-wide"><label for="JobSummary">Job summary *</label><partial name="_RichTextEditor" model='new RichTextEditorViewModel("JobSummary", Model.JobSummary, "Describe the role and its impact")' /></div>
+                <div class="form-field form-wide"><label for="AboutCompany">About the company</label><partial name="_RichTextEditor" model='new RichTextEditorViewModel("AboutCompany", Model.AboutCompany, "Tell candidates about your company")' /></div>
                 <label class="form-field form-wide">Responsibilities <small>Separate items with new lines</small><textarea asp-for="Responsibilities" rows="5"></textarea></label>
                 <label class="form-field form-wide">Qualifications <small>Separate items with new lines</small><textarea asp-for="Qualifications" rows="5"></textarea></label>
             </div>

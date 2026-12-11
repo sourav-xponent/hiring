@@ -9,7 +9,7 @@ public sealed class BlogPost
     [Required, StringLength(220)] public string Slug { get; set; } = "";
     [Required, StringLength(500)] public string Excerpt { get; set; } = "";
     [Required] public string Content { get; set; } = "";
-    [Url, StringLength(1000)] public string? CoverImage { get; set; }
+    [StringLength(1000)] public string? CoverImage { get; set; }
     [Required, StringLength(120)] public string Author { get; set; } = "";
     public DateTime? PublishedAt { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
