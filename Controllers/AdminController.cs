@@ -78,10 +78,11 @@ public sealed class AdminController(JobFlowDbContext db, IPasswordHasher<AdminUs
     [Authorize, HttpGet("blogs")]
     public async Task<IActionResult> Blogs() => View(await db.BlogPosts.OrderByDescending(x => x.CreatedAt).ToListAsync());
     [Authorize, HttpGet("blogs/create")]
-    public IActionResult CreateBlog() { ViewData["IsEdit"] = false; return View("BlogForm", new BlogPost()); }
+    public IActionResult CreateBlog() { ViewData["IsEdit"] = false; ViewData["PublishChecked"] = true; return View("BlogForm", new BlogPost()); }
     [Authorize, HttpPost("blogs/create"), ValidateAntiForgeryToken]
     public async Task<IActionResult> CreateBlog(BlogPost post, IFormFile? coverUpload, bool isPublished)
     {
+        ViewData["PublishChecked"] = isPublished;
         post.Content = RichTextContent.Sanitize(post.Content);
         post.CoverImage = null;
         post.Slug = Slug(string.IsNullOrWhiteSpace(post.Slug) ? post.Title : post.Slug);
@@ -111,10 +112,11 @@ public sealed class AdminController(JobFlowDbContext db, IPasswordHasher<AdminUs
         return RedirectToAction(nameof(Blogs));
     }
     [Authorize, HttpGet("blogs/{id:guid}/edit")]
-    public async Task<IActionResult> EditBlog(Guid id) { var post = await db.BlogPosts.FindAsync(id); ViewData["IsEdit"] = true; return post is null ? NotFound() : View("BlogForm", post); }
+    public async Task<IActionResult> EditBlog(Guid id) { var post = await db.BlogPosts.FindAsync(id); ViewData["IsEdit"] = true; if (post is not null) ViewData["PublishChecked"] = post.PublishedAt is not null; return post is null ? NotFound() : View("BlogForm", post); }
     [Authorize, HttpPost("blogs/{id:guid}/edit"), ValidateAntiForgeryToken]
     public async Task<IActionResult> EditBlog(Guid id, BlogPost input, IFormFile? coverUpload, bool removeCover, bool isPublished)
     {
+        ViewData["PublishChecked"] = isPublished;
         if (id != input.Id) return BadRequest();
         var post = await db.BlogPosts.FindAsync(id);
         if (post is null) return NotFound();

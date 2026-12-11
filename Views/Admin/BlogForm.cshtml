@@ -35,7 +35,8 @@
                 <div class="form-field form-wide"><label for="Content">Content *</label><partial name="_RichTextEditor" model='new RichTextEditorViewModel("Content", Model.Content, "Write your article content here")' /></div>
             </div>
             <div class="form-footer">
-                <label class="check-field"><input type="checkbox" name="isPublished" value="true" @(Model.PublishedAt != null ? "checked" : "") /> Publish immediately</label>
+                <label class="check-field"><input type="checkbox" name="isPublished" value="true" @((ViewData["PublishChecked"] as bool?) ?? (Model.PublishedAt != null) ? "checked" : "") /> Publish immediately</label>
+                <input type="hidden" name="isPublished" value="false" />
                 <button class="next-admin-button" type="submit">Save Blog Post</button>
             </div>
         </form>
